@@ -1,0 +1,8 @@
+{% autoescape off %}{{ commenter }} commented on "{{ post_title }}":
+
+{{ comment }}
+
+View the discussion: {{ link }}
+
+(You get this because "Email me when readers comment" is on. Turn it off in Profile & Settings.)
+{% endautoescape %}

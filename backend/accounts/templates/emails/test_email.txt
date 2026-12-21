@@ -1,0 +1,2 @@
+{% autoescape off %}This is a test message from {{ site_name }}. If you can read it, your sending domain and API key are set up correctly.
+{% endautoescape %}

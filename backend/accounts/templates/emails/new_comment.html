@@ -1,0 +1,9 @@
+{% extends "emails/base.html" %}
+{% block preheader %}{{ commenter }} commented on “{{ post_title }}”.{% endblock %}
+{% block content %}
+<h1 style="margin:8px 0 12px;font-size:22px;line-height:1.25;">New comment on your post</h1>
+<p style="margin:0 0 16px;"><strong>{{ commenter }}</strong> commented on <strong>{{ post_title }}</strong>:</p>
+<blockquote style="margin:0 0 24px;padding:12px 16px;background:#f8f9fa;border-left:3px solid #ffc107;border-radius:6px;color:#495057;white-space:pre-line;">{{ comment }}</blockquote>
+<p style="margin:0;"><a href="{{ link }}" style="display:inline-block;background:#ffc107;color:#212529;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:8px;">View the discussion</a></p>
+{% endblock %}
+{% block footer %}You get this because “Email me when readers comment” is on. Turn it off in Profile &amp; Settings.{% endblock %}

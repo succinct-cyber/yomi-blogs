@@ -1,0 +1,77 @@
+services:
+  # ------------------------------------------------------------------ Django API
+  - type: web
+    name: yomi-api
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: bash build.sh
+    startCommand: gunicorn blog_main.wsgi:application --bind 0.0.0.0:$PORT --timeout 60 --access-logfile -
+    healthCheckPath: /api/v1/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: WEB_CONCURRENCY
+        value: 2
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL            # Supabase SESSION pooler string (port 5432)
+        sync: false
+      - key: FRONTEND_URL            
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: DEFAULT_FROM_EMAIL      # e.g. Yomi Blogs <no-reply@yourdomain.com>
+        sync: false
+      - key: EMAIL_REPLY_TO          # e.g. hello@yourdomain.com
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: SUPABASE_PROJECT_REF
+        sync: false
+      - key: SUPABASE_S3_BUCKET
+        value: media
+      - key: SUPABASE_S3_REGION
+        sync: false
+      - key: SUPABASE_S3_ACCESS_KEY_ID
+        sync: false
+      - key: SUPABASE_S3_SECRET_ACCESS_KEY
+        sync: false
+
+  # ------------------------------------------------------------------ Next.js site
+  - type: web
+    name: yomiblogs
+    runtime: node
+    plan: starter
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: API_URL                 # public https URL of yomi-api (server-side only; not exposed to browsers)
+        sync: false
+      - key: NEXT_PUBLIC_GOOGLE_CLIENT_ID   # needed at BUILD time (it is baked into the bundle)
+        sync: false
+
+  # ------------------------------------------------------------------ Daily clean-up (optional)
+  # Deletes accounts that never confirmed their email and never signed in, after 7 days.
+  - type: cron
+    name: yomi-purge-unverified
+    runtime: python
+    plan: starter
+    rootDir: backend
+    schedule: "0 3 * * *"
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py purge_unverified --days 7
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        sync: false                  # paste the same value as yomi-api
+      - key: DATABASE_URL
+        sync: false                  # paste the same value as yomi-api

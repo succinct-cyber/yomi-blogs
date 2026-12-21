@@ -1,0 +1,8 @@
+{% autoescape off %}Hi {{ name }},
+
+{% if purpose == "change" %}Use this link to confirm your new email address{% else %}Use this link to confirm your email address and activate your account{% endif %}. It works for 3 days:
+
+{{ link }}
+
+If you didn't ask for this, you can ignore this email.
+{% endautoescape %}

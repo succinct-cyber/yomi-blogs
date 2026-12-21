@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ subject }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f8f9fa;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#212529;">
+  <span style="display:none;max-height:0;overflow:hidden;opacity:0;">{% block preheader %}{% endblock %}</span>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f9fa;padding:28px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;border:1px solid #dee2e6;border-radius:14px;">
+        <tr><td style="padding:26px 32px 4px;">
+          <img src="{{ frontend_url }}/icon-192.png" width="34" height="34" alt="" style="vertical-align:middle;border-radius:8px;">
+          <span style="font-size:20px;font-weight:800;vertical-align:middle;margin-left:8px;">{{ site_name }}</span>
+        </td></tr>
+        <tr><td style="padding:12px 32px 32px;font-size:15px;line-height:1.65;">
+          {% block content %}{% endblock %}
+        </td></tr>
+      </table>
+      <p style="max-width:520px;margin:16px 0 0;font-size:12px;line-height:1.5;color:#6c757d;">
+        {% block footer %}You received this email because of activity on {{ site_name }}.{% endblock %}
+      </p>
+    </td></tr>
+  </table>
+</body>
+</html>

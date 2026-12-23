@@ -52,7 +52,6 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
-    "anymail",
     # project apps (original three + accounts)
     "blogs",
     "assignments",

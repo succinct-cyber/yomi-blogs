@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { API_BASE, REFRESH_COOKIE } from "@/lib/constants";
 import { clearAuthCookies, setAuthCookies } from "@/lib/cookies";
+import { isSameOrigin } from "@/lib/origin";
 
 const ENDPOINTS: Record<string, string> = {
   login: "/auth/login/",
@@ -16,7 +17,7 @@ function sameOrigin(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest, ctx: { params: Promise<{ action: string }> }) {
-  if (!sameOrigin(req)) return NextResponse.json({ detail: "Forbidden" }, { status: 403 });
+  if (!isSameOrigin(req)) return NextResponse.json({ detail: "Forbidden" }, { status: 403 });
   const { action } = await ctx.params;
 
   if (action === "logout") {

@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ACCESS_COOKIE, API_BASE, REFRESH_COOKIE } from "@/lib/constants";
 import { clearAuthCookies, setAccessCookie } from "@/lib/cookies";
+import { isSameOrigin } from "@/lib/origin";
+
 
 type Ctx = { params: Promise<{ path: string[] }> };
 
@@ -17,7 +19,7 @@ async function handler(req: NextRequest, ctx: Ctx) {
   }
   const mutating = !["GET", "HEAD"].includes(req.method);
   const origin = req.headers.get("origin");
-  if (mutating && origin && origin !== req.nextUrl.origin) {
+  if (mutating && !isSameOrigin(req)) {
     return NextResponse.json({ detail: "Forbidden" }, { status: 403 });
   }
 
